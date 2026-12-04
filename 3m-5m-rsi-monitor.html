@@ -880,7 +880,7 @@ async function runScan(){
   };
   const diagRows=[];
   for(const x of results){if(!x)continue;for(const side of ['buy','buy2','sell']){
-   const state=side==='sell'?x.sellState:x[side+'State'],window=side==='sell'?sellRequired:required;
+   const state=side==='sell'?x.sellState:x[side+'State'],window=side==='sell'?sellRequired:side==='buy2'?buy2Required:required;
    const reason=x.error?'Candle data fetch failed: '+x.error:signalRejectReason(x,side,window);
    diagRows.push({side,symbol:x.symbol,tf:side==='buy'?buyTf:side==='buy2'?buy2Tf:sellTf,state,reason,rsi:side==='buy'?x.buyRsi:side==='buy2'?x.buy2Rsi:x.sellRsi,error:!!x.error});
   }}
